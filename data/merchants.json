@@ -1,0 +1,195 @@
+[
+  {
+    "id": "m_kilele",
+    "name": "Kilele Outdoor Co.",
+    "description": "Sample merchant: hiking and running gear, sold online and in two Nairobi stores.",
+    "country": "KE",
+    "currency": "KES",
+    "platform": "shopify",
+    "paymentMethods": [
+      "mobile_money:mpesa",
+      "card",
+      "pay_on_delivery"
+    ],
+    "channels": [
+      "mcp",
+      "whatsapp",
+      "instagram",
+      "voice"
+    ],
+    "fulfilment": {
+      "delivery": {
+        "fee": 350,
+        "freeOver": 15000,
+        "etaDays": 2
+      },
+      "pickup": {
+        "locations": [
+          "Westlands store",
+          "CBD store"
+        ]
+      }
+    },
+    "agentPolicy": {
+      "maxOrderValue": 60000,
+      "requireBuyerConfirmation": true,
+      "allowAutonomousReorder": false
+    },
+    "humanHandoff": {
+      "whatsapp": "+254700000000",
+      "hours": "Mon-Sat 08:00-20:00 EAT"
+    },
+    "type": "retail",
+    "voice": {
+      "languages": [
+        "en",
+        "sw"
+      ]
+    }
+  },
+  {
+    "id": "m_ada",
+    "name": "Ada's Pantry",
+    "description": "Sample merchant: West African groceries shipped across the UK.",
+    "country": "GB",
+    "currency": "GBP",
+    "platform": "shopify",
+    "paymentMethods": [
+      "card",
+      "wallet:shop_pay"
+    ],
+    "channels": [
+      "mcp",
+      "whatsapp",
+      "instagram"
+    ],
+    "fulfilment": {
+      "delivery": {
+        "fee": 4.99,
+        "freeOver": 50,
+        "etaDays": 3
+      },
+      "pickup": {
+        "locations": []
+      }
+    },
+    "agentPolicy": {
+      "maxOrderValue": 250,
+      "requireBuyerConfirmation": true,
+      "allowAutonomousReorder": true
+    },
+    "humanHandoff": {
+      "whatsapp": "+447700000000",
+      "hours": "Mon-Fri 09:00-18:00 GMT"
+    },
+    "type": "retail",
+    "voice": {
+      "languages": [
+        "en"
+      ]
+    }
+  },
+  {
+    "id": "m_mama_pika",
+    "name": "Mama Pika Kitchen",
+    "description": "Sample restaurant: Kenyan and Nigerian dishes for delivery and pickup in Nairobi. Shows menu modifiers, time slots and adding items to an open order mid-conversation.",
+    "country": "KE",
+    "currency": "KES",
+    "platform": "shopify",
+    "type": "restaurant",
+    "paymentMethods": [
+      "mobile_money:mpesa",
+      "card",
+      "pay_on_delivery"
+    ],
+    "channels": [
+      "mcp",
+      "whatsapp",
+      "instagram",
+      "voice"
+    ],
+    "fulfilment": {
+      "delivery": {
+        "fee": 200,
+        "freeOver": 3000,
+        "etaDays": 0,
+        "etaMinutes": 45
+      },
+      "pickup": {
+        "locations": [
+          "Kilimani kitchen"
+        ]
+      }
+    },
+    "openOrderWindowMinutes": 10,
+    "agentPolicy": {
+      "maxOrderValue": 10000,
+      "requireBuyerConfirmation": true,
+      "allowAutonomousReorder": true
+    },
+    "humanHandoff": {
+      "whatsapp": "+254700000001",
+      "hours": "Daily 10:00-22:00 EAT"
+    },
+    "voice": {
+      "languages": [
+        "en",
+        "sw"
+      ],
+      "greeting": {
+        "en": "Karibu! What would you like to order?",
+        "sw": "Karibu! Ungependa kuagiza nini?"
+      }
+    }
+  },
+  {
+    "id": "m_glow",
+    "name": "Glow Studio Lagos",
+    "description": "Sample services business: hair and beauty appointments with a deposit to hold the slot.",
+    "country": "NG",
+    "currency": "NGN",
+    "platform": "shopify",
+    "type": "services",
+    "paymentMethods": [
+      "card",
+      "bank_transfer",
+      "mobile_money:opay"
+    ],
+    "channels": [
+      "mcp",
+      "whatsapp",
+      "instagram",
+      "voice"
+    ],
+    "fulfilment": {
+      "delivery": {
+        "fee": 0,
+        "freeOver": 0,
+        "etaDays": 0
+      },
+      "pickup": {
+        "locations": [
+          "Lekki studio"
+        ]
+      }
+    },
+    "depositPercent": 30,
+    "agentPolicy": {
+      "maxOrderValue": 150000,
+      "requireBuyerConfirmation": true,
+      "allowAutonomousReorder": false
+    },
+    "humanHandoff": {
+      "whatsapp": "+2348000000000",
+      "hours": "Tue-Sun 09:00-19:00 WAT"
+    },
+    "voice": {
+      "languages": [
+        "en",
+        "yo",
+        "ig",
+        "ha"
+      ]
+    }
+  }
+]

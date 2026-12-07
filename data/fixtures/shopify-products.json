@@ -1,0 +1,24 @@
+{
+  "products": [
+    {
+      "id": 9000000001,
+      "title": "Sample Merino Hiking Socks",
+      "body_html": "<p>Sample product in Shopify Admin API shape, used to show the import mapping.</p>",
+      "vendor": "Kilele Outdoor Co.",
+      "status": "active",
+      "tags": "hiking, socks, merino",
+      "variants": [
+        { "id": 8000000001, "title": "M", "price": "1500.00", "sku": "SOCK-M", "inventory_quantity": 30 },
+        { "id": 8000000002, "title": "L", "price": "1500.00", "sku": "SOCK-L", "inventory_quantity": 0 }
+      ]
+    },
+    {
+      "id": 9000000002,
+      "title": "Sample Draft Product",
+      "body_html": "<p>Drafts are not exposed to agents.</p>",
+      "status": "draft",
+      "tags": "",
+      "variants": [{ "id": 8000000003, "title": "Default Title", "price": "999.00", "inventory_quantity": 5 }]
+    }
+  ]
+}

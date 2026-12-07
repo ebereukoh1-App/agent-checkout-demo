@@ -1,0 +1,195 @@
+
+1. AI assistant checkout over MCP
+A shopper in London asks Claude or ChatGPT to sort out jollof ingredients. The agent uses the MCP tools; the buyer stays in the loop.
+
+  Buyer     Get me what I need for party jollof this weekend.
+  ·         tool search_products(merchantId="m_ada", query="jollof")  ->  card: product_list
+  ·         tool create_cart(merchantId="m_ada", buyerRef="shopper-uk-1")  ->  card: cart
+  ·         tool add_to_cart(cartId="cart_5fed7916", variantId="v_jollof", quantity=2)  ->  card: cart
+  ·         tool add_to_cart(cartId="cart_5fed7916", variantId="v_chips6")  ->  card: cart
+  Agent     Cart total GBP 42.99. GBP 12 more for free delivery.
+  ·         tool create_checkout(cartId="cart_5fed7916", paymentMethod="wallet:shop_pay")  ->  card: confirmation
+  Agent     Ada's Pantry: 2 x Party Jollof Spice Kit (Serves 8), 1 x Ripe Plantain Chips (6 x 80g). delivery. Total GBP 42.99. Pay with Shop Pay. Reply YES to confirm.
+  Buyer     yes go ahead
+  ·         tool confirm_with_buyer(checkoutId="co_97d6fcec", buyerReply="yes go ahead")  ->  card: payment
+  Agent     Buyer completes payment in their saved wallet; the agent receives the result only.
+  ·         Buyer approves in wallet -> provider webhook: success
+  ·         tool payment_status(checkoutId="co_97d6fcec")  ->  card: receipt
+  Agent     Checkout paid, order ord_e3096e5f. Receipt card rendered with 2 items.
+
+1b. Reorder with a standing mandate
+Weeks later: "same again". The buyer once set a £50 cap for this shop, and the merchant allows autonomous reorders.
+
+  Buyer     Same as last time please.
+  ·         tool reorder(orderId="ord_e3096e5f", mandateMaxAmount=50, mandateMerchantId="m_ada")  ->  card: payment
+  Agent     Reordered within your standing limit. Buyer completes payment in their saved wallet; the agent receives the result only.
+  ·         audit: 1 mandate use logged with cap and amount
+
+1c. Guardrail: over the agent cap
+The agent tries to buy 20 kits (£290). The merchant caps agent orders at £250, so it hands off instead of charging.
+
+  ·         tool create_cart(merchantId="m_ada")  ->  card: cart
+  ·         tool add_to_cart(cartId="cart_895351d5", variantId="v_jollof", quantity=20)  ->  card: cart
+  ·         tool create_checkout(cartId="cart_895351d5", paymentMethod="card")  ->  card: over_agent_limit
+  Agent     over_agent_limit: Agent orders at Ada's Pantry are capped at GBP 250. Hand off to a person or the merchant's own checkout.
+  ·         tool talk_to_human(merchantId="m_ada", reason="bulk order over agent limit")  ->  card: handoff
+  Agent     The Ada's Pantry team is on WhatsApp +447700000000 (Mon-Fri 09:00-18:00 GMT).
+
+2. WhatsApp shop with M-Pesa
+Nairobi. A buyer messages the store on WhatsApp in Swahili, picks a size, collects in store, pays with an M-Pesa prompt on their phone.
+
+  Buyer     Mambo
+  Shop      Karibu Kilele Outdoor Co.! Unatafuta nini leo? Sema "menu" kuona bidhaa.
+  Buyer     nataka trail shoes
+  Shop      Here is what I found. Reply with a number to add it:
+            [ 1. Ngong Trail Running Shoe KES 9800+ ]
+  Buyer     1
+  Shop      Which option for Ngong Trail Running Shoe?
+            [ 1. EU 40 (KES 9800) | 2. EU 42 (KES 9800) ]
+  Buyer     EU 44
+  Shop      EU 44 is sold out. Still available:
+            [ 1. EU 40 | 2. EU 42 ]
+  Buyer     2
+  Shop      Added. Cart total: KES 9800. Add KES 5200 more for free delivery. Keep shopping, or say "checkout".
+  Buyer     checkout
+  Shop      Delivery or pickup?
+            [ Delivery | Pickup: Westlands st | Pickup: CBD store ]
+  Buyer     Pickup: Westlands store
+  Shop      How would you like to pay?
+            [ M-Pesa | Card | Cash on delivery ]
+  Buyer     M-Pesa
+  Shop      Kilele Outdoor Co.: 1 x Ngong Trail Running Shoe (EU 42). pickup at Westlands store. Total KES 9800. Pay with M-Pesa. Reply YES to confirm.
+  Shop      Jibu NDIO kuthibitisha au HAPANA kubadilisha.
+  Buyer     ndio
+  Shop      An M-Pesa prompt was sent to +•••••••••001. The buyer enters their PIN to approve KES 9800.
+  ·         Buyer enters M-Pesa PIN -> provider webhook: success
+  Shop      Paid. Order ord_ee4397d6 is confirmed. Say "track my order" any time.
+  Buyer     track my order
+  Shop      Order ord_ee4397d6: confirmed. Last update 09:53 UTC.
+
+3. Instagram DM from a story, with a failed payment
+A buyer replies to a story about the hydration vest. First M-Pesa prompt times out; they switch to card without losing the cart.
+
+  Buyer     price of the vest?
+  Shop      Here is what I found. Reply with a number to add it:
+            1. Kilele 12L Hydration Vest: KES 7200+
+            2. Aberdare Rain Shell: KES 12500+
+  Buyer     1
+  Shop      Which option for Kilele 12L Hydration Vest?
+            1. S/M (KES 7200)
+            2. L/XL (KES 7200)
+  Buyer     L/XL
+  Shop      Added. Cart total: KES 7200. Add KES 7800 more for free delivery. Keep shopping, or say "checkout".
+  Buyer     checkout
+  Shop      Delivery or pickup?
+            [ Delivery | Pickup: Westlands st | Pickup: CBD store ]
+  Buyer     Delivery
+  Shop      How would you like to pay?
+            [ M-Pesa | Card | Cash on delivery ]
+  Buyer     M-Pesa
+  Shop      What phone number should the payment prompt go to? (e.g. +2547...)
+  Buyer     +254 722 000 002
+  Shop      Kilele Outdoor Co.: 1 x Kilele 12L Hydration Vest (L/XL). delivery. Total KES 7550. Pay with M-Pesa. Reply YES to confirm.
+  Shop      Reply YES to confirm or NO to change something.
+  Buyer     yes
+  Shop      An M-Pesa prompt was sent to +•••••••••002. The buyer enters their PIN to approve KES 7550.
+  ·         No PIN entered in time -> provider webhook: timeout
+  Shop      That payment didn't go through (timeout). Nothing was charged. Try again with: M-Pesa, Card, Cash on delivery
+  Buyer     card
+  Shop      Kilele Outdoor Co.: 1 x Kilele 12L Hydration Vest (L/XL). delivery. Total KES 7550. Pay with Card. Reply YES to confirm.
+  Shop      Reply YES to confirm or NO to change something.
+  Buyer     yes
+  Shop      Buyer completes 3-D Secure on their own device. The agent never sees card numbers.
+  ·         Buyer completes 3-D Secure -> provider webhook: success
+  Shop      Paid. Order ord_fcf205e9 is confirmed. Say "track my order" any time.
+
+4. Phone call to a restaurant, then "add a juice"
+A caller orders lunch by voice in Swahili and English, pays on delivery, then calls back five minutes later to add a drink to the same order.
+
+  Caller    "Habari"
+  Voice sw  "Karibu Mama Pika Kitchen! Unatafuta nini leo? Sema "menu" kuona bidhaa."
+  Caller    "pilau"
+  Voice en  "Here is what I found. Reply with a number to add it: 1. Beef Pilau: shillings 650+"
+  Caller    "1"
+  Voice en  "Which option for Beef Pilau? 1. Regular (shillings 650). 2. Large (shillings 900)"
+  Caller    "large"
+  Voice en  "Added. Cart total: shillings 900. Add shillings 2100 more for free delivery. Keep shopping, or say "checkout"."
+  Caller    "checkout"
+  Voice en  "Delivery or pickup? Say Delivery, or Pickup: Kilimani kitchen."
+  Caller    "delivery"
+  Voice en  "How would you like to pay? Say M-Pesa, or Card, or Cash on delivery."
+  Caller    "cash"
+  Voice en  "Mama Pika Kitchen: 1 x Beef Pilau (Large). delivery. Total shillings 1100. Pay with Cash on delivery. Reply YES to confirm."
+  Voice sw  "Jibu NDIO kuthibitisha au HAPANA kubadilisha."
+  Caller    "ndio"
+  Voice en  "Confirmed, pay the rider on delivery. Order order ending 7 7 e 4 is confirmed. Arriving in about 45 minutes. You can add items for the next 10 minutes: just say "add a juice to my order". Say "track my order" any time."
+  Caller    "add a passion juice to my order"
+  Voice en  "Add to your open order: Mama Pika Kitchen: 1 x Fresh Passion Juice (500ml). same delivery as your order. Total shillings 250. Pay with Cash on delivery. Reply YES to confirm."
+  Caller    "yes"
+  Voice en  "Added to your order order ending 7 7 e 4. New total shillings 1350, paid to the rider."
+  ·         tool get_order(orderId="ord_a4c877e4")  ->  card: receipt
+  ·         kitchen marks it out_for_delivery; one order, 2 lines, KES 1350
+
+5. Booking a service with a deposit, then rescheduling by text
+Lagos. An agent books braids at a salon: 30% deposit by OPay now, balance on the day. The client later moves the slot.
+
+  Client    Book me knotless braids this Saturday morning.
+  ·         tool create_cart(merchantId="m_glow")  ->  card: cart
+  ·         tool add_to_cart(cartId="cart_bc94b48d", variantId="v_braids_sat10")  ->  card: cart
+  ·         tool set_fulfilment(cartId="cart_bc94b48d", type="pickup", location="Lekki studio")  ->  card: cart
+  ·         tool create_checkout(cartId="cart_bc94b48d", paymentMethod="mobile_money:opay", buyerPhone="+2348030000004")  ->  card: confirmation
+  Agent     Glow Studio Lagos: 1 x Knotless Braids (mid-back) (Sat 10:00). pickup at Lekki studio. Total NGN 45000. Deposit now: NGN 13500, balance NGN 31500 on the day. Pay with OPay. Reply YES to confirm.
+  Client    Yes
+  ·         tool confirm_with_buyer(checkoutId="co_b010cb65", buyerReply="Yes")  ->  card: payment
+  Agent     An OPay prompt was sent to +••••••••••004. The buyer enters their PIN to approve NGN 13500.
+  ·         Client approves in OPay -> provider webhook: success
+  ·         tool payment_status(checkoutId="co_b010cb65")  ->  card: receipt
+  Client    Can we do 2pm instead?
+  ·         tool reschedule_booking(orderId="ord_731a7c87", newVariantId="v_braids_sat14")  ->  card: receipt
+  Agent     Moved to Sat 14:00. Your deposit carries over.
+
+6. Merchant journey: from Shopify store to live with agents
+The merchant connects their store, imports the catalogue, and checks go-live readiness. Drafts never reach agents.
+
+  ·         imported 1 active product(s) from Shopify; draft skipped
+  ·         pushed agent orders back to Shopify as #1001, #1002 tagged agent-checkout
+  Readiness Kilele Outdoor Co.: 12/14. Still to do: Sandbox order passed on mcp; Sandbox order passed on voice
+  ·         tool create_cart(merchantId="m_kilele", buyerRef="sandbox")  ->  card: cart
+  ·         tool add_to_cart(cartId="cart_b453a9bf", variantId="v_lamp")  ->  card: cart
+  ·         tool create_checkout(cartId="cart_b453a9bf", paymentMethod="pay_on_delivery")  ->  card: confirmation
+  ·         tool confirm_with_buyer(checkoutId="co_45d52b75", buyerReply="yes")  ->  card: payment
+  ·         sandbox orders placed on mcp and voice
+  Readiness Kilele Outdoor Co.: 14/14 READY to go live
+  ·         ✓ Catalogue imported with prices (5 products, 10 variants)
+  ·         ✓ Stock levels synced (Agents only offer what is in stock)
+  ·         ✓ Every product has a description agents can read (Thin descriptions make agents guess)
+  ·         ✓ At least one local payment method (mobile_money:mpesa, card, pay_on_delivery)
+  ·         ✓ Mobile money or local method where buyers expect it (KE)
+  ·         ✓ Delivery or pickup rules set
+  ·         ✓ Agent spend cap set (KES 60000)
+  ·         ✓ Buyer confirmation required before payment
+  ·         ✓ Human handoff contact and hours (Mon-Sat 08:00-20:00 EAT)
+  ·         ✓ At least one channel switched on (mcp, whatsapp, instagram, voice)
+  ·         ✓ Sandbox order passed on mcp
+  ·         ✓ Sandbox order passed on whatsapp
+  ·         ✓ Sandbox order passed on instagram
+  ·         ✓ Sandbox order passed on voice
+  ·         discovery manifest live: 9 capabilities, MCP at /mcp
+
+7. Evidence
+Every step is in the audit log: who asked, what the buyer agreed to, what was charged.
+
+  ·         cart.created             8
+  ·         cart.line_added          12
+  ·         consent.requested        10
+  ·         checkout.created         9
+  ·         consent.confirmed        10
+  ·         payment.started          10
+  ·         payment.succeeded        4
+  ·         order.placed             8
+  ·         consent.mandate_used     1
+  ·         handoff.requested        1
+  ·         payment.expired          1
+  ·         order.addon_requested    1
+  ·         order.status             1
+  ·         booking.rescheduled      1

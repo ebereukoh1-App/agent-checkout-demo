@@ -1,0 +1,32 @@
+{
+  "name": "agent-checkout-demo",
+  "version": "0.1.0",
+  "description": "Agentic checkout across MCP (Claude, ChatGPT), WhatsApp, Instagram and voice, with mobile money, buyer consent and merchant guardrails.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start:mcp": "node src/mcp/server.js",
+    "start:http": "node src/http/server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "author": "Ebere Ukoh",
+  "keywords": [
+    "mcp",
+    "agentic-commerce",
+    "checkout",
+    "whatsapp",
+    "mpesa",
+    "mobile-money",
+    "shopify",
+    "ucp",
+    "acp"
+  ]
+}

@@ -1,0 +1,305 @@
+[
+  {
+    "id": "p_trail_shoe",
+    "merchantId": "m_kilele",
+    "title": "Ngong Trail Running Shoe",
+    "description": "Grippy trail shoe for rocky ridges and long runs.",
+    "tags": [
+      "running",
+      "trail",
+      "shoes",
+      "ultramarathon"
+    ],
+    "variants": [
+      {
+        "id": "v_trail_40",
+        "option": "EU 40",
+        "price": 9800,
+        "stock": 6
+      },
+      {
+        "id": "v_trail_42",
+        "option": "EU 42",
+        "price": 9800,
+        "stock": 3
+      },
+      {
+        "id": "v_trail_44",
+        "option": "EU 44",
+        "price": 9800,
+        "stock": 0
+      }
+    ]
+  },
+  {
+    "id": "p_hydration_vest",
+    "merchantId": "m_kilele",
+    "title": "Kilele 12L Hydration Vest",
+    "description": "Race vest with two 500ml soft flasks.",
+    "tags": [
+      "running",
+      "hydration",
+      "ultramarathon",
+      "vest"
+    ],
+    "variants": [
+      {
+        "id": "v_vest_sm",
+        "option": "S/M",
+        "price": 7200,
+        "stock": 8
+      },
+      {
+        "id": "v_vest_lxl",
+        "option": "L/XL",
+        "price": 7200,
+        "stock": 5
+      }
+    ]
+  },
+  {
+    "id": "p_rain_jacket",
+    "merchantId": "m_kilele",
+    "title": "Aberdare Rain Shell",
+    "description": "Packable waterproof jacket for mountain weather.",
+    "tags": [
+      "hiking",
+      "jacket",
+      "rain",
+      "mountain"
+    ],
+    "variants": [
+      {
+        "id": "v_shell_m",
+        "option": "M",
+        "price": 12500,
+        "stock": 4
+      },
+      {
+        "id": "v_shell_l",
+        "option": "L",
+        "price": 12500,
+        "stock": 2
+      }
+    ]
+  },
+  {
+    "id": "p_headlamp",
+    "merchantId": "m_kilele",
+    "title": "Summit 400 Headlamp",
+    "description": "400 lumen rechargeable headlamp for pre-dawn summit pushes.",
+    "tags": [
+      "hiking",
+      "light",
+      "mountain",
+      "camping"
+    ],
+    "variants": [
+      {
+        "id": "v_lamp",
+        "option": "One size",
+        "price": 3400,
+        "stock": 15
+      }
+    ]
+  },
+  {
+    "id": "p_jollof_kit",
+    "merchantId": "m_ada",
+    "title": "Party Jollof Spice Kit",
+    "description": "Everything for a pot of smoky party jollof for 8.",
+    "tags": [
+      "jollof",
+      "spice",
+      "rice",
+      "nigerian"
+    ],
+    "variants": [
+      {
+        "id": "v_jollof",
+        "option": "Serves 8",
+        "price": 14.5,
+        "stock": 40
+      }
+    ]
+  },
+  {
+    "id": "p_plantain_chips",
+    "merchantId": "m_ada",
+    "title": "Ripe Plantain Chips",
+    "description": "Lightly salted, 6 bags.",
+    "tags": [
+      "snack",
+      "plantain",
+      "chips"
+    ],
+    "variants": [
+      {
+        "id": "v_chips6",
+        "option": "6 x 80g",
+        "price": 9.0,
+        "stock": 25
+      }
+    ]
+  },
+  {
+    "id": "p_egusi",
+    "merchantId": "m_ada",
+    "title": "Ground Egusi, 500g",
+    "description": "Ground melon seed for egusi soup.",
+    "tags": [
+      "egusi",
+      "soup",
+      "nigerian"
+    ],
+    "variants": [
+      {
+        "id": "v_egusi",
+        "option": "500g",
+        "price": 7.5,
+        "stock": 30
+      }
+    ]
+  },
+  {
+    "id": "p_pilau",
+    "merchantId": "m_mama_pika",
+    "title": "Beef Pilau",
+    "description": "Spiced Swahili rice with beef, served with kachumbari.",
+    "tags": [
+      "pilau",
+      "rice",
+      "beef",
+      "swahili",
+      "lunch",
+      "dinner"
+    ],
+    "variants": [
+      {
+        "id": "v_pilau_reg",
+        "option": "Regular",
+        "price": 650,
+        "stock": 50
+      },
+      {
+        "id": "v_pilau_lg",
+        "option": "Large",
+        "price": 900,
+        "stock": 50
+      }
+    ],
+    "modifiers": [
+      "extra kachumbari",
+      "no chilli",
+      "add avocado (+100)"
+    ]
+  },
+  {
+    "id": "p_jollof_chicken",
+    "merchantId": "m_mama_pika",
+    "title": "Jollof Rice and Grilled Chicken",
+    "description": "Smoky jollof with quarter chicken and plantain.",
+    "tags": [
+      "jollof",
+      "rice",
+      "chicken",
+      "nigerian",
+      "dinner"
+    ],
+    "variants": [
+      {
+        "id": "v_jc",
+        "option": "Plate",
+        "price": 950,
+        "stock": 40
+      }
+    ],
+    "modifiers": [
+      "extra plantain (+150)",
+      "spicy"
+    ]
+  },
+  {
+    "id": "p_chapati",
+    "merchantId": "m_mama_pika",
+    "title": "Chapati",
+    "description": "Soft layered chapati.",
+    "tags": [
+      "chapati",
+      "side",
+      "bread"
+    ],
+    "variants": [
+      {
+        "id": "v_chapati",
+        "option": "2 pieces",
+        "price": 120,
+        "stock": 200
+      }
+    ]
+  },
+  {
+    "id": "p_passion",
+    "merchantId": "m_mama_pika",
+    "title": "Fresh Passion Juice",
+    "description": "500ml, no added sugar.",
+    "tags": [
+      "juice",
+      "drink",
+      "passion"
+    ],
+    "variants": [
+      {
+        "id": "v_passion",
+        "option": "500ml",
+        "price": 250,
+        "stock": 60
+      }
+    ]
+  },
+  {
+    "id": "p_braids",
+    "merchantId": "m_glow",
+    "title": "Knotless Braids (mid-back)",
+    "description": "5 to 6 hour appointment. Deposit holds the slot.",
+    "tags": [
+      "braids",
+      "hair",
+      "knotless",
+      "appointment"
+    ],
+    "variants": [
+      {
+        "id": "v_braids_sat10",
+        "option": "Sat 10:00",
+        "price": 45000,
+        "stock": 1
+      },
+      {
+        "id": "v_braids_sat14",
+        "option": "Sat 14:00",
+        "price": 45000,
+        "stock": 1
+      }
+    ]
+  },
+  {
+    "id": "p_silk_press",
+    "merchantId": "m_glow",
+    "title": "Silk Press",
+    "description": "2 hour appointment.",
+    "tags": [
+      "silk press",
+      "hair",
+      "appointment"
+    ],
+    "variants": [
+      {
+        "id": "v_silk_fri16",
+        "option": "Fri 16:00",
+        "price": 25000,
+        "stock": 1
+      }
+    ]
+  }
+]
